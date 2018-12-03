@@ -1,1 +1,1 @@
-Welcome to the tech-recorder wiki!
+# Learn to record!
