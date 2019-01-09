@@ -59,3 +59,38 @@ List<Apple> greenApples = filterApples(inventory, "green", 0, true);
     boolean test (Apple apple);
   }
 ```
+可以用ApplePredicate的多个实现代表不同的选择标准了，比如：
+```Java
+  public class AppleHeavyWeightPredicate implements ApplePredicate{
+    public boolean test(Apple apple){
+      return apple.getWeight() > 150;
+    }
+  }
+  public class AppleGreenColorPredicate implements ApplePredicate{
+    public boolean test(Apple apple){
+      return "green".equals(apple.getColor());
+    }
+  }
+```
+这跟策略设计模式有关，定义好一些策略，在运行时选择一个策略。算法族就是ApplePredicate，不同的策略就是AppleHeavyWeightPredicate和AppleGreenColorPredicate。
+filterApples方法需要接受ApplePredicate对象，对Apple做条件测试。这就是行为参数化：让方法接受多种行为（或策略）作为参数，并在内部使用，来完成不同的行为。
+```Java
+  public static List<Apple> filterApples(List<Apple> inventory,
+      ApplePredicate p){
+    List<Apple> result = new ArrayList<>();
+    for(Apple apple: inventory){
+      if(p.test(apple)){
+        result.add(apple);
+      }
+    }
+    return result;
+  }
+```
+调用filterApples方法：
+```Java
+List<Apple> redAndHeavyApples = filterApples(inventory, new AppleHeavyWeightPredicate());
+List<Apple> redAndHeavyApples = filterApples(inventory, new AppleGreenColorPredicate());
+```
+也可以再定义更多的条件实现ApplePredicate接口，传入到filterApples方法。这样filterApples方法的行为参数化了。
+
+**_测验1：编写灵活的prettyPrintApple方法._**
