@@ -62,7 +62,7 @@ Lambda表达式允许你直接以内联的形式为函数式接口的抽象方�
 ```Java
 Runnable r1 = () -> System.out.println("Hello World 1");
 ```
-##3. 函数描述符
+## 3. 函数描述符
 函数式接口的抽象方法的签名就是Lambda表达式的签名。我们将这种抽象方法的签名叫作函数描述符。
 Java设计者只允许需要函数式接口的地方传入Lambda表达式，Lambda表达式是如何做类型检查呢？Lambda的类型是从使用Lambda的上下文推断出来的，主要是检查Lambda表达式和函数式接口的抽象方法的方法签名是否一致。
 ##4. 把Lambda 付诸实践：环绕执行模式
@@ -102,7 +102,7 @@ String twoLines = processFile((BufferedReader br) -> br.readLine() + br.readLine
 Java API中已经有了几个函数式接口，比如你在3.2节中见到的Comparable、Runnable和Callable。
 Java 8的库设计师帮你在java.util.function包中引入了几个新的函数式接口。我们接下来会介绍Consumer, Supplier和Function, Predicate已经介绍过了。
 
-##4. Comsumer
+## 4. Comsumer
 java.util.function.Consumer<T>定义了一个名叫accept的抽象方法，它接受泛型T的对象，没有返回（void）。你如果需要访问类型T的对象，并对其执行某些操作，就可以使用这个接口。
 ```Java
   @FunctionalInterface
@@ -116,7 +116,7 @@ java.util.function.Consumer<T>定义了一个名叫accept的抽象方法，它�
   }
   forEach(Arrays.asList(1,2,3,4,5),(Integer i) -> System.out.println(i));
 ```
-##4. Function
+## 5. Function
 
 java.util.function.Function<T, R>接口定义了一个叫作apply的方法，它接受一个泛型T的对象，并返回一个泛型R的对象。如果你需要定义一个Lambda，将输入对象的信息映射到输出，就可以使用这个接口（比如提取苹果的重量，或把字符串映射为它的长度）。
 ```Java
@@ -139,7 +139,7 @@ java.util.function.Function<T, R>接口定义了一个叫作apply的方法，它
   );
 ```
 
-##5. 原始类型特化
+## 6. 原始类型特化
 
 泛型（比如Consumer<T>中的T）只能绑定到引用类型。这是由泛型内部的实现方式造成的。在处理原始类型时会自动装箱和拆箱，但是会有性能消耗。
 Java 8为我们前面所说的函数式接口带来了一个专门的版本，以便在输入和输出都是原始类型时避免自动装箱的操作。比如，在下面的代码中，使用IntPredicate就避免了对值1000进行装箱操作，但要是用Predicate<Integer>就会把参数1000装箱到一个Integer对象中：
