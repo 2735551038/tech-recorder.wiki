@@ -167,4 +167,21 @@ public interface BiFunction<T, U, R> {
     }
 }
 ```
+任何函数式接口都不允许抛出受检异常（checked exception）。如果你需要Lambda表达式来抛出异常，有两种办法：定义一个自己的函数式接口，并声明受检异常，或者把Lambda包在一个try/catch块中。
+```Java
+  @FunctionalInterface
+  public interface BufferedReaderProcessor {
+    String process(BufferedReader b) throws IOException;
+  }
+  BufferedReaderProcessor p = (BufferedReader br) -> br.readLine();
 
+  Function<BufferedReader, String> f = (BufferedReader b) -> {
+    try {
+      return b.readLine();
+    }
+    catch(IOException e) {
+      throw new RuntimeException(e);
+    }
+  };
+
+```
