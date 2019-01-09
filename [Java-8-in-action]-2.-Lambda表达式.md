@@ -98,4 +98,73 @@ Lambda仅可用于上下文是函数式接口的情况。你需要创建一个�
 String oneLine = processFile((BufferedReader br) -> br.readLine());
 String twoLines = processFile((BufferedReader br) -> br.readLine() + br.readLine());
 ```
+所以为了应用不同的Lambda表达式，你需要一套能够描述常见函数描述符的函数式接口。
+Java API中已经有了几个函数式接口，比如你在3.2节中见到的Comparable、Runnable和Callable。
+Java 8的库设计师帮你在java.util.function包中引入了几个新的函数式接口。我们接下来会介绍Consumer, Supplier和Function, Predicate已经介绍过了。
+
+##4. Comsumer
+java.util.function.Consumer<T>定义了一个名叫accept的抽象方法，它接受泛型T的对象，没有返回（void）。你如果需要访问类型T的对象，并对其执行某些操作，就可以使用这个接口。
+```Java
+  @FunctionalInterface
+  public interface Consumer<T>{
+    void accept(T t);
+  }
+  public static <T> void forEach(List<T> list, Consumer<T> c){
+    for(T i: list){
+      c.accept(i);
+    }
+  }
+  forEach(Arrays.asList(1,2,3,4,5),(Integer i) -> System.out.println(i));
+```
+##4. Function
+
+java.util.function.Function<T, R>接口定义了一个叫作apply的方法，它接受一个泛型T的对象，并返回一个泛型R的对象。如果你需要定义一个Lambda，将输入对象的信息映射到输出，就可以使用这个接口（比如提取苹果的重量，或把字符串映射为它的长度）。
+```Java
+  @FunctionalInterface
+  public interface Function<T, R>{
+    R apply(T t);
+  }
+  public static <T, R> List<R> map(List<T> list,
+      Function<T, R> f) {
+    List<R> result = new ArrayList<>();
+    for(T s: list){
+      result.add(f.apply(s));
+    }
+    return result;
+  }
+  // [7, 2, 6]
+  List<Integer> l = map(
+      Arrays.asList("lambdas","in","action"),
+      (String s) -> s.length()
+  );
+```
+
+##5. 原始类型特化
+
+泛型（比如Consumer<T>中的T）只能绑定到引用类型。这是由泛型内部的实现方式造成的。在处理原始类型时会自动装箱和拆箱，但是会有性能消耗。
+Java 8为我们前面所说的函数式接口带来了一个专门的版本，以便在输入和输出都是原始类型时避免自动装箱的操作。比如，在下面的代码中，使用IntPredicate就避免了对值1000进行装箱操作，但要是用Predicate<Integer>就会把参数1000装箱到一个Integer对象中：
+```Java
+  public interface IntPredicate{
+    boolean test(int t);
+  }
+  //没有装箱
+  IntPredicate evenNumbers = (int i) -> i % 2 == 0;
+  evenNumbers.test(1000);
+  //有装箱和性能损耗
+  Predicate<Integer> oddNumbers = (Integer i) -> i % 2 == 1;
+  oddNumbers.test(1000);
+```
+针对专门的输入参数类型的函数式接口的名称都要加上对应的原始类型前缀，比如DoublePredicate、IntConsumer、LongBinaryOperator、IntFunction等。Function接口还有针对输出参数类型的变种：ToIntFunction<T>、IntToDoubleFunction等，针对两个参数的function都有Bi前缀例如：
+```Java
+@FunctionalInterface
+public interface BiFunction<T, U, R> {
+
+    R apply(T t, U u);
+
+    default <V> BiFunction<T, U, V> andThen(Function<? super R, ? extends V> after) {
+        Objects.requireNonNull(after);
+        return (T t, U u) -> after.apply(apply(t, u));
+    }
+}
+```
 
