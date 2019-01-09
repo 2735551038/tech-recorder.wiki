@@ -126,10 +126,11 @@ List<Apple> result = filterApples(inventory, (Apple apple) -> "red".equals(apple
 ```
 这样就可以应用在各种对象上。行为参数化是一个很有用的模式，它能够轻松地适应不断变化的需求。
 
-## 6.实例应用集合用Comparator排序。
+## 6.实例应用
+###6.1集合用Comparator排序。
 在Java 8中，List自带了一个sort方法（你也可以使用Collections.sort）。sort的行为可以用java.util.Comparator对象来参数化，它的接口如下：
-List.java
 ```Java 
+    //java.util.List interface
     default void sort(Comparator<? super E> c) {
         Object[] a = this.toArray();
         Arrays.sort(a, (Comparator) c);
@@ -160,4 +161,23 @@ inventory.sort((Apple a1, Apple a2) -> a1.getWeight().compareTo(a2.getWeight()))
 当然可以使用类型推断简写Lambda
 ```Java
 inventory.sort((a1,a2) -> a1.getWeight().compareTo(a2.getWeight()));
+```
+###6.2 Runnable执行代码块
+```Java
+// java.lang.Runnable
+public interface Runnable{
+    public void run();
+}
+```
+你可以像下面这样，使用这个接口创建执行不同行为的线程：
+```Java
+Thread t = new Thread(new Runnable() {
+    public void run(){
+        System.out.println("Hello world");
+    }
+});
+```
+用Lambda表达式的话，看起来是这样：
+```Java
+Thread t = new Thread(() -> System.out.println("Hello world"));
 ```
