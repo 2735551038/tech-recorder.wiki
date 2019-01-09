@@ -182,6 +182,7 @@ Thread t = new Thread(new Runnable() {
 Thread t = new Thread(() -> System.out.println("Hello world"));
 ```
 ##7. 小结
+
 以下是你应从本章中学到的关键概念。
 * 行为参数化，就是一个方法接受多个不同的行为作为参数，并在内部使用它们，完成不同行为的能力。
 * 行为参数化可让代码更好地适应不断变化的要求，减轻未来的工作量。
