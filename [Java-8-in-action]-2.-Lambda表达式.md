@@ -195,5 +195,25 @@ Runnable r = () -> System.out.println(portNumber);
 Lambda可以没有限制地捕获（也就是在其主体中引用）实例变量和静态变量。但局部变量必须显式声明为final，或事实上是final。否则会无法编译。
 实例变量和静态变量分配在堆上，但是局部变量分配在栈上，Lambda可以运行在不同的线程上，栈上的变量不能在多个线程间共享。最好不要在Lambda
 
+## 8. 方法引用
 
+方法引用让你可以重复使用现有的方法定义，并像Lambda一样传递它们。在一些情况下，比起使用Lambda表达式，它们似乎更易读，感觉也更自然。
+下面就是我们借助更新的Java 8 API， 用方法引用写的一个排序的例子：
+```Java
+inventory.sort((Apple a1, Apple a2) -> a1.getWeight().compareTo(a2.getWeight()));
+```
 
+```Java
+//java.util.Comparator.comparing
+inventory.sort(comparing(Apple::getWeight));
+```
+
+```Java
+    public static <T, U extends Comparable<? super U>> Comparator<T> comparing(
+            Function<? super T, ? extends U> keyExtractor)
+    {
+        Objects.requireNonNull(keyExtractor);
+        return (Comparator<T> & Serializable)
+            (c1, c2) -> keyExtractor.apply(c1).compareTo(keyExtractor.apply(c2));
+    }
+```
