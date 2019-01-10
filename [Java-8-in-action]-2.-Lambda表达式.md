@@ -160,7 +160,7 @@ Java 8为我们前面所说的函数式接口带来了一个专门的版本，�
 public interface BiFunction<T, U, R> {
 
     R apply(T t, U u);
-
+    //注意PECS(Producer Extends Consumer Super)规则, super下界符，extends下界符
     default <V> BiFunction<T, U, V> andThen(Function<? super R, ? extends V> after) {
         Objects.requireNonNull(after);
         return (T t, U u) -> after.apply(apply(t, u));
