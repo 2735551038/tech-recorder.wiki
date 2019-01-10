@@ -230,7 +230,7 @@ Lambda可以没有限制地捕获（也就是在其主体中引用）实例变�
     Integer::parseInt
 ```
 
-1. 指向任意类型实例方法的方法引用（ 例如String 的length 方法， 写作String::length）。
+2. 指向任意类型实例方法的方法引用（ 例如String 的length 方法， 写作String::length）。
 ```Java
     Lambda: (arg0, rest) -> arg0.instanceMethod(rest)
     arg0's type is ClassName
@@ -239,7 +239,7 @@ Lambda可以没有限制地捕获（也就是在其主体中引用）实例变�
     (str, i) -> str.substring(i) 
     String::substring
 ```
-1. 指向现有对象的实例方法的方法引用（假设你有一个局部变量expensiveTransaction用于存放Transaction类型的对象，它支持实例方法getValue，那么你就可以写expensive-Transaction::getValue）。
+3. 指向现有对象的实例方法的方法引用（假设你有一个局部变量expensiveTransaction用于存放Transaction类型的对象，它支持实例方法getValue，那么你就可以写expensive-Transaction::getValue）。
 ```Java
     Lambda: (args) -> expr.instanceMethod(args)
     Method Reference: expr::instanceMethod
