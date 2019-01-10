@@ -220,6 +220,7 @@ Lambda可以没有限制地捕获（也就是在其主体中引用）实例变�
 此刻你可能有些疑惑，我们接着往下看。
 如果一个Lambda代表的只是“直接调用这个方法”，那最好还是用名称来调用它，而不是去描述如何调用它。事实上，方法引用就是让你根据已有的方法实现来创建Lambda表达式。方法引用是Lambda表达式的快捷引用。
 方法引用主要有三类：
-(1) 指向静态方法的方法引用（例如Integer的parseInt方法，写作Integer::parseInt）。
-(2) 指向任意类型实例方法的方法引用（ 例如String 的length 方法， 写作String::length）。
-(3) 指向现有对象的实例方法的方法引用（假设你有一个局部变量expensiveTransaction用于存放Transaction类型的对象，它支持实例方法getValue，那么你就可以写expensive-Transaction::getValue）。
+
+1. 指向静态方法的方法引用（例如Integer的parseInt方法，写作Integer::parseInt）。
+1. 指向任意类型实例方法的方法引用（ 例如String 的length 方法， 写作String::length）。
+1. 指向现有对象的实例方法的方法引用（假设你有一个局部变量expensiveTransaction用于存放Transaction类型的对象，它支持实例方法getValue，那么你就可以写expensive-Transaction::getValue）。
