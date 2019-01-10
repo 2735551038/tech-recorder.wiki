@@ -185,3 +185,15 @@ public interface BiFunction<T, U, R> {
   };
 
 ```
+## 7. 使用局部变量
+
+Lambda表达式也允许使用自由变量（不是参数，而是在外层作用域中定义的变量），就像匿名类一样。 它们被称作捕获Lambda。
+```Java
+int portNumber = 1337;
+Runnable r = () -> System.out.println(portNumber);
+```
+Lambda可以没有限制地捕获（也就是在其主体中引用）实例变量和静态变量。但局部变量必须显式声明为final，或事实上是final。否则会无法编译。
+实例变量和静态变量分配在堆上，但是局部变量分配在栈上，Lambda可以运行在不同的线程上，栈上的变量不能在多个线程间共享。最好不要在Lambda
+
+
+
