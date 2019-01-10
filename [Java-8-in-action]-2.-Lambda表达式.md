@@ -247,3 +247,15 @@ Lambda可以没有限制地捕获（也就是在其主体中引用）实例变�
     (String s) -> System.out.println(s) 
     System.out::println
 ```
+## 9. 构造函数引用
+
+对于一个现有构造函数，你可以利用它的名称和关键字new来创建它的一个引用：ClassName::new。
+### 9.1 没有参数的构造函数
+没有参数的构造函数与Supplier签名一样，没有输入参数，返回对象
+```Java
+    Supplier<Apple> c1 = Apple::new;
+    Apple a1 = c1.get();
+    //等价于
+    Supplier<Apple> c1 = () => new Apple();
+```
+
