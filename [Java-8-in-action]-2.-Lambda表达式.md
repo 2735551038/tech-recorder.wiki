@@ -65,7 +65,7 @@ Runnable r1 = () -> System.out.println("Hello World 1");
 ## 3. 函数描述符
 函数式接口的抽象方法的签名就是Lambda表达式的签名。我们将这种抽象方法的签名叫作函数描述符。
 Java设计者只允许需要函数式接口的地方传入Lambda表达式，Lambda表达式是如何做类型检查呢？Lambda的类型是从使用Lambda的上下文推断出来的，主要是检查Lambda表达式和函数式接口的抽象方法的方法签名是否一致。
-##4. 把Lambda 付诸实践：环绕执行模式
+## 4. 把Lambda 付诸实践：环绕执行模式
 资源处理（例如处理文件或数据库）时一个常见的模式就是打开一个资源，做一些处理，然后关闭资源。这个设置和清理阶段总是很类似，并且会围绕着执行处理的那些重要代码。这就是所谓的环绕执行（execute around）模式：
 ```Java
   public static String processFile() throws IOException {
@@ -102,7 +102,7 @@ String twoLines = processFile((BufferedReader br) -> br.readLine() + br.readLine
 Java API中已经有了几个函数式接口，比如你在3.2节中见到的Comparable、Runnable和Callable。
 Java 8的库设计师帮你在java.util.function包中引入了几个新的函数式接口。我们接下来会介绍Consumer, Supplier和Function, Predicate已经介绍过了。
 
-## 4. Comsumer
+## 5. Comsumer
 java.util.function.Consumer<T>定义了一个名叫accept的抽象方法，它接受泛型T的对象，没有返回（void）。你如果需要访问类型T的对象，并对其执行某些操作，就可以使用这个接口。
 ```Java
   @FunctionalInterface
@@ -116,7 +116,7 @@ java.util.function.Consumer<T>定义了一个名叫accept的抽象方法，它�
   }
   forEach(Arrays.asList(1,2,3,4,5),(Integer i) -> System.out.println(i));
 ```
-## 5. Function
+## 6. Function
 
 java.util.function.Function<T, R>接口定义了一个叫作apply的方法，它接受一个泛型T的对象，并返回一个泛型R的对象。如果你需要定义一个Lambda，将输入对象的信息映射到输出，就可以使用这个接口（比如提取苹果的重量，或把字符串映射为它的长度）。
 ```Java
@@ -139,7 +139,7 @@ java.util.function.Function<T, R>接口定义了一个叫作apply的方法，它
   );
 ```
 
-## 6. 原始类型特化
+## 7. 原始类型特化
 
 泛型（比如Consumer<T>中的T）只能绑定到引用类型。这是由泛型内部的实现方式造成的。在处理原始类型时会自动装箱和拆箱，但是会有性能消耗。
 Java 8为我们前面所说的函数式接口带来了一个专门的版本，以便在输入和输出都是原始类型时避免自动装箱的操作。比如，在下面的代码中，使用IntPredicate就避免了对值1000进行装箱操作，但要是用Predicate<Integer>就会把参数1000装箱到一个Integer对象中：
@@ -185,7 +185,7 @@ public interface BiFunction<T, U, R> {
   };
 
 ```
-## 7. 使用局部变量
+## 8. 使用局部变量
 
 Lambda表达式也允许使用自由变量（不是参数，而是在外层作用域中定义的变量），就像匿名类一样。 它们被称作捕获Lambda。
 ```Java
@@ -195,7 +195,7 @@ Runnable r = () -> System.out.println(portNumber);
 Lambda可以没有限制地捕获（也就是在其主体中引用）实例变量和静态变量。但局部变量必须显式声明为final，或事实上是final。否则会无法编译。
 实例变量和静态变量分配在堆上，但是局部变量分配在栈上，Lambda可以运行在不同的线程上，栈上的变量不能在多个线程间共享。最好不要在Lambda
 
-## 8. 方法引用
+## 9. 方法引用
 
 方法引用让你可以重复使用现有的方法定义，并像Lambda一样传递它们。在一些情况下，比起使用Lambda表达式，它们似乎更易读，感觉也更自然。
 下面就是我们借助更新的Java 8 API， 用方法引用写的一个排序的例子：
@@ -247,7 +247,7 @@ Lambda可以没有限制地捕获（也就是在其主体中引用）实例变�
     (String s) -> System.out.println(s) 
     System.out::println
 ```
-## 9. 构造函数引用
+## 10. 构造函数引用
 
 对于一个现有构造函数，你可以利用它的名称和关键字new来创建它的一个引用：ClassName::new。
 ### 9.1 没有参数的构造函数
