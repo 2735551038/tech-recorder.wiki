@@ -259,3 +259,8 @@ Lambda可以没有限制地捕获（也就是在其主体中引用）实例变�
     Supplier<Apple> c1 = () => new Apple();
 ```
 
+## 11. Lambda 和方法引用实战
+用不同的排序策略给一个Apple列表排序
+inventory.sort(comparing(Apple::getWeight));
+
+
