@@ -55,5 +55,5 @@ SpringBoot
 
 
 ## Stomp协议
-
+ STOMP 的消息根据前缀的不同分为三种。如下，以 /app 开头的消息都会被路由到带有@MessageMapping 或 @SubscribeMapping 注解的方法中；以/topic 或 /queue 开头的消息都会发送到STOMP代理中，根据你所选择的STOMP代理不同，目的地的可选前缀也会有所限制；以/user开头的消息会将消息重路由到某个用户独有的目的地上。
 ![](https://github.com/2735551038/tech-recorder/blob/master/stomp.png)
