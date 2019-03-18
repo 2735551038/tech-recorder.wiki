@@ -75,3 +75,5 @@ SpringBoot
 
 for example when a user attempts to subscribe to "/user/queue/position-updates", the destination may be translated to "/queue/position-updatesi9oqdfzo" yielding a unique queue name that does not collide with any other user attempting to do the same. Subsequently when messages are sent to "/user/{username}/queue/position-updates", the destination is translated to "/queue/position-updatesi9oqdfzo".
 The default prefix used to identify such destinations is "/user/".
+
+UserDestinationMessageHandler implement append sessionid
