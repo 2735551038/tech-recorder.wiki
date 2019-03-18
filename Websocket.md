@@ -69,3 +69,4 @@ Demo
       return s;
   }
 ```
+@MessageMapping 指定目的地是“/app/marco”（“/app”前缀是隐含的，因为我们将其配置为应用的目的地前缀）
