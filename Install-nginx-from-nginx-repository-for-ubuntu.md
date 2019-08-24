@@ -26,6 +26,11 @@ For example, to get the latest mainline package for Ubuntu 16.04 (“xenial”)
  sudo apt-get install nginx
 ```
 6.Start NGINX open source:
+```
+sudo systemctl start/stop nginx.service
+
+sudo systemctl reload nginx.service
+```
 7.Verify that NGINX open source is up and running:
 ```
   curl -I 127.0.0.1
