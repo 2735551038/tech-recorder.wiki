@@ -35,3 +35,7 @@ sudo systemctl reload nginx.service
 ```
   curl -I 127.0.0.1
 ```
+8.Enabling and Disabling Nginx Sites
+```
+sudo ln -s /etc/nginx/sites-available/example.com /etc/nginx/sites-enabled/example.com
+```
