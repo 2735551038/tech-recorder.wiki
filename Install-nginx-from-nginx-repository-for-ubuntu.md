@@ -10,6 +10,12 @@
   deb-src https://nginx.org/packages/mainline/ubuntu/ <CODENAME> nginx
 ```
 The /mainline element in the pathname points to the latest mainline version of NGINX open source; delete it to get the latest stable version
+
+or
+```
+sudo sh -c "echo 'deb http://nginx.org/packages/mainline/ubuntu/ '$(lsb_release -cs)' nginx' > /etc/apt/sources.list.d/nginx.list"
+```
+
 <CODENAME> is the codename of an Ubuntu release
 For example, to get the latest mainline package for Ubuntu 14.04 (“trusty”)
 For example, to get the latest mainline package for Ubuntu 16.04 (“xenial”)
