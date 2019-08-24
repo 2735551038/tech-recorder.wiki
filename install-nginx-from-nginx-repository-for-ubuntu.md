@@ -14,9 +14,13 @@ The /mainline element in the pathname points to the latest mainline version of N
 For example, to get the latest mainline package for Ubuntu 14.04 (“trusty”)
 For example, to get the latest mainline package for Ubuntu 16.04 (“xenial”)
 5.Install NGINX open source:
+```
  sudo apt-get remove nginx-common
  sudo apt-get update
  sudo apt-get install nginx
+```
 6.Start NGINX open source:
 7.Verify that NGINX open source is up and running:
+```
   curl -I 127.0.0.1
+```
