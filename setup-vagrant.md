@@ -2,31 +2,36 @@
 2. select nat and bridge network, nat is the first adapter
 
    add port mapping in virtualbox network nat advance
-   mapping 2222 to 22
+   `mapping 2222 to 22`
    
    log in vm by putty
    
 3. create vagrant/vagrant user, add vagrant to sudoers
+```
    sudo vi /etc/sudoers
    
    below %admin item
    vagrant ALL=(ALL) NOPASSWD: ALL
-     
+```     
 4. change root password to vagrant
+```
    sudo passwd
-   
+```   
 5. sudo su
-   chmod 777 /etc/hostname
-   
+```   
+chmod 777 /etc/hostname
+```   
 6. copy vagrant pub keypair to ubuntu
+```   
    https://github.com/hashicorp/vagrant/tree/master/keys
    copy vagrant.pub content to authorized_keys file
  
    chmod 700 ~/.ssh
    chmod 600 ~/.ssh/autorized_keys
-   
+```   
 7. sudo apt-get install linux-headers-$(uname -r) build-essential dkms -y (just for virtualbox)
 8. install VirtualBox Guest Additions
+```   
    wget http://download.virtualbox.org/virtualbox/5.2.8/VBoxGuestAdditions_5.2.8.iso (according virtualbox version)
    sudo mkdir /media/VBoxGuestAdditions
  
@@ -39,7 +44,7 @@
    rm VBoxGuestAdditions_5.2.8.iso
    ##sudo umount /media/VBoxGuestAdditions
    sudo rmdir /media/VBoxGuestAdditions
-
+```
 
 #########config.vm.synced_folder
 
