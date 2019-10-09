@@ -1,9 +1,17 @@
 How to setup drupal local dev env in vagrant.
 
-1.  Copy vagrant box file
+> If you already vagrant up, you need run below commands to remove the old box.
+```
+vagrant box list  ## to check whether there is drupal8box in your local boxes.
+
+vagrant remove box drupal8box
+
+```
+
+1.  Copy files from xx\vagrant` 
 2.  Modify `Vagrantfile` file, update the box location.
 ```
-drupal8box.vm.box_url = "c:\\drupal8.box"
+drupal8box.vm.box_url = "d:\\drupalbox\\drupal8.box"
 ```
 >  Note. The vagrant will use ports in the `host` column as below:
 ```
@@ -11,17 +19,35 @@ drupal8box.vm.box_url = "c:\\drupal8.box"
     drupal8box.vm.network :forwarded_port, guest: 11443,   host: 11443    
     drupal8box.vm.network :forwarded_port, guest: 8080,  host: 8080   
     drupal8box.vm.network :forwarded_port, guest: 8090,  host: 8090
+    drupal8box.vm.network :forwarded_port, guest: 80,  host: 80
     drupal8box.vm.network :forwarded_port, guest: 13306,  host: 13306
     drupal8box.vm.network :forwarded_port, guest: 19000,  host: 19000
     drupal8box.vm.network :forwarded_port, guest: 22,  host: 2222
 ```
-Make sure these ports are not used in your pc.
+Make sure these ports are not used in your pc. You can change these ports as you wish.
 
 3. To enable xdebug, modify ./conf/docker-php-ext-xdebug.ini file and point the remote host to your local IP.
 ```
-xdebug.remote_host=192.168.xx.xx (change to your ip)
+xdebug.remote_host=xxxx (change to your ip)
 ```
 4. Copy your drupal source code to ./drupal folder
+>  Note. The host of db in docker is `mysql`, not `localhost`. If you use existing code, you should modify `.\drupal\sites\default\setting.php` file to change the db host.
+At the end of the file, you will find below code:
+```
+$databases['default']['default'] = array (
+  'database' => 'drupal',
+  'username' => 'drupal',
+  'password' => 'drupal',
+  'prefix' => '',
+  'host' => 'mysql',
+  'port' => '3306',
+  'namespace' => 'Drupal\\Core\\Database\\Driver\\mysql',
+  'driver' => 'mysql',
+);
+```
+Change the host to `mysql`.
+If you install a new drupal, please do remember modify the host in advance setting.
+
 5. Run below command to run vagrant in cmd, this command will create a virtual machine(VM) in Virtualbox.
 ```
 vagrant up
@@ -32,12 +58,21 @@ vagrant up
   vagrant ssh
   ```
   * Putty
-  Set hostname and port to `localhost` and `2222` and connect to it, then use username/password to `vagrant/vagrant`.
+
+  Set hostname and port to `localhost` and `2222` and connect to it, then use username/password: `vagrant/vagrant`.
   > Note. The password of `root` user is `vagrant`.
 7. After log in vagrant, cd to `drupal8-docker` folder, start up the docker containers.
 ```
-sudo docker docker-compose up -d
+sudo docker-compose up -d
 ```
+If you want to stop dockers, you can use below commands:
+```
+sudo docker-compose stop  ## this command will not remove docker containers
+sudo docker-compose down  ## this command will remove the docker containers
+sudo docker-compose down --rmi=all -v   ## this command will remove all containers and images, also partial volumes
+```
+
+
 8. Restore mysql to your database, connect to mysql in docker from MySql Workbench or other clients.
 ```
 host: localhost
@@ -50,10 +85,20 @@ then drop the database `drupal`:
 ```
 drop database drupal;
 ```
-create the new database `drupal`:
+Create the new database `drupal`:
 ```
 create schema drupal default character set utf8mb4 collate utf8mb4_general_ci;
 ```
+Dump your local db to sql file.
+```
+mysqldump -uXXX -p databasename > xx.sql
+```
+Open this xx.sql to check whether the character set and collate are correct.
+They should be `utf8mb4` and `utf8mb4_general_ci`
+```
+mysql -uXXX -p databasename < xx.sql
+```
+
 9. Add below to your hosts file in `C:\Windows\System32\drivers\etc\hosts`
 ```
    ## Drupal 8 Docker
