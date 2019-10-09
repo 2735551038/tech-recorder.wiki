@@ -1,3 +1,4 @@
+```
 ARG DRUPAL_TAG
 FROM drupal:${DRUPAL_TAG}
 RUN apt-get update && apt-get install git vim unzip -y \
@@ -23,3 +24,4 @@ RUN curl -O https://getcomposer.org/composer.phar \
     && mv drush.phar /usr/local/bin/drush 
 WORKDIR /var/www/html
 RUN composer require drush/drush
+```
