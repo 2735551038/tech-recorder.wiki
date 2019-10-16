@@ -4,11 +4,15 @@ https://aotu.io/notes/2016/08/16/nginx-https/index.html
 worker_processes auto;
 
 http {
+    log_format  main  '$http_x_forwarded_for|$http_x_real_ip|$remote_addr - $remote_user [$time_local] "$request" '
+                      '$status $body_bytes_sent "$http_referer" '
+                      '"$http_user_agent" "$http_x_forwarded_for"';
 
     #配置共享会话缓存大小，视站点访问情况设定, 1m可存4000session
     ssl_session_cache   shared:SSL:10m;
     #配置会话超时时间
     ssl_session_timeout 10m;
+
 
     server {
         listen 80;
