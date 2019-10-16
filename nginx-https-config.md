@@ -11,6 +11,13 @@ http {
     ssl_session_timeout 10m;
 
     server {
+        listen 80;
+        server_name www.example.com;
+        rewrite ^(.*) https://$server_name$1 permanent;
+    }
+
+
+    server {
         listen              443 ssl;
         server_name         www.example.com;
         
