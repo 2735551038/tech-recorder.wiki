@@ -63,7 +63,27 @@ http {
             proxy_set_header   Host      $http_host;
             proxy_set_header X-Forwarded-Proto $scheme;
             proxy_pass         http://127.0.0.1:8080;
+        }
 
+        error_page 404 /404.html;
+        location = /404.html {
+                root /var/www/errors;
+                internal;
+        }
+
+        location ~* \.(jpg|jpeg|gif|png|css|js|ico|webp|tiff|ttf|svg)$ {
+                expires           5d;
+        }
+
+        location ~ \.php$ {
+                try_files $uri =404;
+                fastcgi_split_path_info ^(.+\.php)(/.+)$;
+                fastcgi_pass unix:/var/run/php-fpm.sock;
+                fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+                fastcgi_param SCRIPT_NAME $fastcgi_script_name;
+                fastcgi_index index.php;
+                include fastcgi_params;
+        }
         
 
 ```
