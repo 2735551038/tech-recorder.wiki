@@ -5,7 +5,7 @@ worker_processes auto;
 
 http {
 
-    #配置共享会话缓存大小，视站点访问情况设定
+    #配置共享会话缓存大小，视站点访问情况设定, 1m可存4000session
     ssl_session_cache   shared:SSL:10m;
     #配置会话超时时间
     ssl_session_timeout 10m;
