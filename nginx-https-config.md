@@ -13,7 +13,8 @@ http {
     server {
         listen 80;
         server_name www.example.com;
-        rewrite ^(.*) https://$server_name$1 permanent;
+        #rewrite ^(.*) https://$server_name$1 permanent;
+        return 301 https://$server_name$request_uri;
     }
 
 
