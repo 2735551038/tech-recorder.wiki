@@ -46,4 +46,15 @@ http {
         add_header X-Content-Type-Options nosniff;
         #防XSS攻擊
         add_header X-Xss-Protection 1;
+        location / {
+            #有篡改风险，如果client已经设置x-forwarded-for，这个值会是多个ip，逗号分隔 
+            #proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header X-Forwarded-For $remote_addr;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header   Host      $http_host;
+            proxy_set_header X-Forwarded-Proto $scheme;
+            proxy_pass         http://127.0.0.1:8080;
+
+        
+
 ```
