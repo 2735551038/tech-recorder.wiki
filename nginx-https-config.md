@@ -1,3 +1,5 @@
+https://aotu.io/notes/2016/08/16/nginx-https/index.html
+
 ```
 worker_processes auto;
 
