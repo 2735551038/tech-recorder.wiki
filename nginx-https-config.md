@@ -23,6 +23,9 @@ http {
 
 
     server {
+
+        root /var/www/html;
+        index index.html index.htm index.nginx-debian.html index.php;
         listen              443 ssl;
         server_name         www.example.com;
         
