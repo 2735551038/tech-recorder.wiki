@@ -1,3 +1,4 @@
+```
 /etc/hostname  k8s-master
 /etc/hosts  127.0.0.1  k8s-master
 
@@ -12,9 +13,9 @@ net.ipv4.ip_forward = 1
 
 sudo apt-get update
 sudo apt-get -y install apt-transport-https ca-certificates curl software-properties-common
-# step 2: 安装GPG证书
+
 curl -fsSL http://mirrors.aliyun.com/docker-ce/linux/ubuntu/gpg | sudo apt-key add -
-# Step 3: 写入软件源信息
+
 sudo add-apt-repository "deb [arch=amd64] http://mirrors.aliyun.com/docker-ce/linux/ubuntu $(lsb_release -cs) stable"
 # Step 4: 更新并安装 Docker-CE
 sudo apt-get -y update
@@ -70,3 +71,5 @@ kubectl apply -f "https://cloud.weave.works/k8s/net?k8s-version=$(kubectl versio
 kubeadm join 192.168.3.134:6443 --token 9gxigp.xri07q866yyqfvwk \
     --discovery-token-ca-cert-hash sha256:6acd0e963ab1c1b9ca34a28b5abb5f12797f01b45446b44be719d110740d7cb5
 	
+
+```
