@@ -10,6 +10,9 @@ gateway 192.168.3.1
 ```
 nameserver 192.168.3.1 #dns
 ```
+
+```
 resolvconf -u
 /etc/init.d/networking restart
+```
 
