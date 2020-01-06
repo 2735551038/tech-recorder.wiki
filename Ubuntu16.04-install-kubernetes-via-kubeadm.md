@@ -1,4 +1,11 @@
 ```
+swapoff -a
+
+/etc/fstab
+comment swap line
+```
+
+```
 /etc/hostname  k8s-master
 /etc/hosts  127.0.0.1  k8s-master
 
