@@ -1,3 +1,5 @@
+## Update ubuntu apt source to aliyun
+
 ```
 #/etc/apt/source.list
 
@@ -13,9 +15,9 @@ deb http://mirrors.aliyun.com/ubuntu/ bionic-proposed main restricted universe m
 deb-src http://mirrors.aliyun.com/ubuntu/ bionic-proposed main restricted universe multiverse
 
 
-
 ```
 
+## Install docker
 ```
 sudo apt-get update
 sudo apt-get -y install apt-transport-https ca-certificates curl software-properties-common
@@ -28,14 +30,23 @@ sudo apt-get -y update
 sudo apt-get install docker-ce docker-ce-cli containerd.io -y
 ```
 
+## Change docker mirror to docker-cn
 ```
 sudo mkdir -p /etc/docker
 sudo tee /etc/docker/daemon.json <<-'EOF'
 {
-  "registry-mirrors": ["https://registry.docker-cn.com","https://docker.mirrors.ustc.edu.cn"]
+  "registry-mirrors": ["https://registry.docker-cn.com"]
 }
 EOF
 sudo systemctl daemon-reload
 sudo systemctl restart docker
+
+```
+
+## Install docker-compose
+```
+sudo curl -L "https://github.com/docker/compose/releases/download/1.25.5/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
+sudo chmod +x /usr/local/bin/docker-compose
+docker-compose --version
 
 ```
