@@ -32,7 +32,7 @@ sudo apt-get install docker-ce docker-ce-cli containerd.io -y
 sudo mkdir -p /etc/docker
 sudo tee /etc/docker/daemon.json <<-'EOF'
 {
-  "registry-mirrors": ["https://docker.mirrors.ustc.edu.cn"]
+  "registry-mirrors": ["https://registry.docker-cn.com","https://docker.mirrors.ustc.edu.cn"]
 }
 EOF
 sudo systemctl daemon-reload
