@@ -1,4 +1,4 @@
-## Update ubuntu apt source to aliyun
+## Change ubuntu apt source to aliyun
 
 ```
 #/etc/apt/source.list
