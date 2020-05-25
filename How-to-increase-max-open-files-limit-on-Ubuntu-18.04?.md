@@ -4,7 +4,7 @@
 fs.file-max = 808448
 ```
 
-2. Edit /etc/security/limits.conf
+2. Edit /etc/security/limits.conf, change ubuntu to your user name.
 ```
 # sudo vi /etc/security/limits.conf
 
