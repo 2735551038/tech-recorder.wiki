@@ -43,3 +43,5 @@ session required        pam_limits.so
 # Add this to ensure pam_limits.so is loaded.
 session required        pam_limits.so
 ```
+
+4. reboot
