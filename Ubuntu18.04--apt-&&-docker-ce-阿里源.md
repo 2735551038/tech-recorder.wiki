@@ -28,6 +28,7 @@ sudo add-apt-repository "deb [arch=amd64] http://mirrors.aliyun.com/docker-ce/li
 # Step 4: 更新并安装 Docker-CE
 sudo apt-get -y update
 sudo apt-get install docker-ce docker-ce-cli containerd.io -y
+
 ```
 
 ## Change docker mirror to docker-cn
@@ -41,6 +42,7 @@ EOF
 sudo systemctl daemon-reload
 sudo systemctl restart docker
 sudo docker --version
+
 ```
 
 ## Install docker-compose
