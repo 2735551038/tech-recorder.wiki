@@ -1,7 +1,7 @@
 ## Change ubuntu apt source to aliyun
 
 ```
-#/etc/apt/source.list
+#/etc/apt/sources.list
 
 deb http://mirrors.aliyun.com/ubuntu/ bionic main restricted universe multiverse
 deb-src http://mirrors.aliyun.com/ubuntu/ bionic main restricted universe multiverse
