@@ -52,3 +52,11 @@ sudo chmod +x /usr/local/bin/docker-compose
 sudo docker-compose --version
 
 ```
+
+
+```
+sudo groupadd docker
+sudo usermod -aG docker $USER
+newgrp docker
+
+```
